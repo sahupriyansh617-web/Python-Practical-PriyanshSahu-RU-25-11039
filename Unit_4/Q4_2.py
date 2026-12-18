@@ -32,8 +32,15 @@ summary = {
     "mean_score": round(mean(scores), 2),
     "minimum_score": min(scores),
     "maximum_score": max(scores),
-    "count_per_branch": {key: len(value) for key, value in groups.items()},
-    "average_per_branch": {key: round(mean(value), 2) for key, value in groups.items()}
+    "statistics_per_branch": {
+        key: {
+            "count": len(value),
+            "mean": round(mean(value), 2),
+            "minimum": min(value),
+            "maximum": max(value)
+        }
+        for key, value in groups.items()
+    }
 }
 cleaned = [row for row in data if row["Score"] >= 50]
 
