@@ -1,5 +1,6 @@
 # Name: Priyansh Sahu | Roll No: RU-25-11039 | Unit: 2 | Question: 2.1
 from datetime import datetime
+import math
 from billing_utils import calculate_discount, generate_invoice
 
 inventory = {
@@ -43,7 +44,7 @@ while True:
         categories = {inventory[c]["category"] for c in cart}
         promo_bought = set(cart) & promotional_items
         promo_not_bought = promotional_items - set(cart)
-        subtotal = sum(inventory[c]["price"] * q for c, q in cart.items())
+        subtotal = math.fsum(inventory[c]["price"] * q for c, q in cart.items())
         discount_amount = calculate_discount(subtotal, len(categories))
         discount_rate = discount_amount / subtotal if subtotal else 0
         bill = generate_invoice(cart, inventory, discount_rate)
