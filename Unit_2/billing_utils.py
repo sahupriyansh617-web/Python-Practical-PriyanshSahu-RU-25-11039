@@ -9,7 +9,7 @@ def calculate_gst(amount, rate=0.18):
     return amount * rate
 
 def generate_invoice(cart, inventory, discount_rate=0.0, gst_rate=0.18):
-    subtotal = sum(inventory[code]["price"] * qty for code, qty in cart.items())
+    subtotal = sum(inventory[code]["price"] * qty for code, qty in cart)
     discount = subtotal * discount_rate
     taxable = subtotal - discount
     gst = calculate_gst(taxable, gst_rate)
