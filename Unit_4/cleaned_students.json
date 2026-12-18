@@ -1,0 +1,22 @@
+{
+    "summary": {
+        "record_count": 12,
+        "mean_score": 70.42,
+        "minimum_score": 33,
+        "maximum_score": 95,
+        "count_per_branch": {"CSE": 5, "AIML": 4, "ECE": 3},
+        "average_per_branch": {"CSE": 73.4, "AIML": 75.75, "ECE": 55.0}
+    },
+    "records": [
+        {"ID":1,"Name":"Aarav","Branch":"CSE","Score":86,"Status":"Pass"},
+        {"ID":2,"Name":"Diya","Branch":"AIML","Score":92,"Status":"Pass"},
+        {"ID":3,"Name":"Kabir","Branch":"CSE","Score":67,"Status":"Pass"},
+        {"ID":4,"Name":"Meera","Branch":"ECE","Score":74,"Status":"Pass"},
+        {"ID":6,"Name":"Sara","Branch":"CSE","Score":81,"Status":"Pass"},
+        {"ID":7,"Name":"Reyansh","Branch":"ECE","Score":58,"Status":"Pass"},
+        {"ID":8,"Name":"Anaya","Branch":"AIML","Score":95,"Status":"Pass"},
+        {"ID":9,"Name":"Vivaan","Branch":"CSE","Score":45,"Status":"Pass"},
+        {"ID":11,"Name":"Arjun","Branch":"AIML","Score":77,"Status":"Pass"},
+        {"ID":12,"Name":"Myra","Branch":"CSE","Score":88,"Status":"Pass"}
+    ]
+}
