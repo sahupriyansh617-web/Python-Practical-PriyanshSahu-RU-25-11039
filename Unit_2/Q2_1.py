@@ -10,7 +10,7 @@ inventory = {
     "P104": {"name": "Water Bottle", "price": 250.0, "stock": 25, "category": "Lifestyle"},
     "P105": {"name": "Headphones", "price": 1200.0, "stock": 15, "category": "Electronics"}
 }
-cart = {}
+cart = []
 promotional_items = {"P101", "P103", "P105"}
 
 while True:
@@ -34,24 +34,30 @@ while True:
         except ValueError:
             print("Quantity must be an integer.")
             continue
-        cart[code] = cart.get(code, 0) + qty
+        for index, (item_code, old_qty) in enumerate(cart):
+            if item_code == code:
+                cart[index] = (code, old_qty + qty)
+                break
+        else:
+            cart.append((code, qty))
         inventory[code]["stock"] -= qty
         print("Added to cart.")
     elif choice == "3":
         if not cart:
             print("Cart is empty.")
             continue
-        categories = {inventory[c]["category"] for c in cart}
-        promo_bought = set(cart) & promotional_items
-        promo_not_bought = promotional_items - set(cart)
-        subtotal = math.fsum(inventory[c]["price"] * q for c, q in cart.items())
+        categories = {inventory[code]["category"] for code, qty in cart}
+        purchased_codes = {code for code, qty in cart}
+        promo_bought = purchased_codes & promotional_items
+        promo_not_bought = promotional_items - purchased_codes
+        subtotal = math.fsum(inventory[code]["price"] * qty for code, qty in cart)
         discount_amount = calculate_discount(subtotal, len(categories))
         discount_rate = discount_amount / subtotal if subtotal else 0
         bill = generate_invoice(cart, inventory, discount_rate)
         print("\n========== INVOICE ==========")
         print("Date:", datetime.now().strftime("%d-%m-%Y %H:%M:%S"))
-        for c, q in cart.items():
-            print(inventory[c]["name"], "x", q, "=", inventory[c]["price"] * q)
+        for code, qty in cart:
+            print(inventory[code]["name"], "x", qty, "=", inventory[code]["price"] * qty)
         print("Unique categories:", categories)
         print("Promotional items purchased:", promo_bought)
         print("Promotional items not purchased:", promo_not_bought)
