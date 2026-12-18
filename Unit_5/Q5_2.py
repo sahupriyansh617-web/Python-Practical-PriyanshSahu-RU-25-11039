@@ -12,35 +12,48 @@ data = {
     "AIML": [90,84,96,69,78,89,98,63,85,91,74,94,82,79,95,67,88,80,99,75,92,71,97,84,96]
 }
 df = pd.DataFrame(data)
-subjects = ["Math","Science","English","Computer","AIML"]
+subjects = ["Math", "Science", "English", "Computer", "AIML"]
 df["Total"] = df[subjects].sum(axis=1)
 df["Percentage"] = df["Total"] / len(subjects)
+
 def grade(p):
     if p >= 90: return "A"
     if p >= 80: return "B"
     if p >= 70: return "C"
     if p >= 60: return "D"
     return "F"
+
 df["Grade"] = df["Percentage"].apply(grade)
 averages = df[subjects].mean()
 distribution = df["Grade"].value_counts().sort_index()
 
-plt.figure(figsize=(9, 5))
-bars = plt.bar(subjects, averages, label="Average marks")
-plt.title("Average Marks by Subject")
+ranked = df.sort_values("Percentage", ascending=False)
+top_avg = ranked.head(12)[subjects].mean()
+other_avg = ranked.iloc[12:][subjects].mean()
+
+plt.figure(figsize=(10, 6))
+x = range(len(subjects))
+width = 0.36
+bars_top = plt.bar([i - width/2 for i in x], top_avg, width, label="Top 12 Students")
+bars_other = plt.bar([i + width/2 for i in x], other_avg, width, label="Remaining 13 Students")
+plt.xticks(list(x), subjects)
+plt.title("Grouped Subject Average Marks")
 plt.ylabel("Average Marks")
-plt.ylim(0, 100)
+plt.ylim(0, 110)
 plt.grid(axis="y", alpha=0.3)
 plt.legend()
-for bar in bars:
-    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height()+1, f"{bar.get_height():.1f}", ha="center")
+for bars in (bars_top, bars_other):
+    for bar in bars:
+        plt.text(bar.get_x() + bar.get_width()/2, bar.get_height()+1,
+                 f"{bar.get_height():.1f}", ha="center", fontsize=8)
 plt.tight_layout()
 plt.savefig("subject_averages.png", dpi=300)
 plt.close()
 
 plt.figure(figsize=(7, 7))
 explode = [0.1 if value == distribution.max() else 0 for value in distribution.values]
-plt.pie(distribution.values, labels=distribution.index, autopct="%1.1f%%", explode=explode, startangle=90)
+plt.pie(distribution.values, labels=distribution.index, autopct="%1.1f%%",
+        explode=explode, startangle=90)
 plt.title("Grade Distribution")
 plt.legend(distribution.index, title="Grades")
 plt.tight_layout()
@@ -60,5 +73,4 @@ plt.close()
 
 print("Subject averages:\n", averages)
 print("\nGrade distribution:\n", distribution)
-print("\nStudent results:\n", df[["Student","Total","Percentage","Grade"]].to_string(index=False))
 print("\nSaved subject_averages.png, grade_distribution.png and percentage_histogram.png")
