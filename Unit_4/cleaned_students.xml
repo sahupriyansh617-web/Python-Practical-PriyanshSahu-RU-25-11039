@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Students>
+  <Student><ID>1</ID><Name>Aarav</Name><Branch>CSE</Branch><Score>86.0</Score><Status>Pass</Status></Student>
+  <Student><ID>2</ID><Name>Diya</Name><Branch>AIML</Branch><Score>92.0</Score><Status>Pass</Status></Student>
+  <Student><ID>3</ID><Name>Kabir</Name><Branch>CSE</Branch><Score>67.0</Score><Status>Pass</Status></Student>
+  <Student><ID>4</ID><Name>Meera</Name><Branch>ECE</Branch><Score>74.0</Score><Status>Pass</Status></Student>
+  <Student><ID>6</ID><Name>Sara</Name><Branch>CSE</Branch><Score>81.0</Score><Status>Pass</Status></Student>
+  <Student><ID>7</ID><Name>Reyansh</Name><Branch>ECE</Branch><Score>58.0</Score><Status>Pass</Status></Student>
+  <Student><ID>8</ID><Name>Anaya</Name><Branch>AIML</Branch><Score>95.0</Score><Status>Pass</Status></Student>
+  <Student><ID>9</ID><Name>Vivaan</Name><Branch>CSE</Branch><Score>45.0</Score><Status>Pass</Status></Student>
+  <Student><ID>11</ID><Name>Arjun</Name><Branch>AIML</Branch><Score>77.0</Score><Status>Pass</Status></Student>
+  <Student><ID>12</ID><Name>Myra</Name><Branch>CSE</Branch><Score>88.0</Score><Status>Pass</Status></Student>
+</Students>
